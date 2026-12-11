@@ -22,6 +22,17 @@ function str(value: unknown): string | null {
   return typeof value === 'string' && value !== '' ? value : null;
 }
 
+/**
+ * CoinGecko's token info reports authorities as "yes" / "no", not as
+ * addresses. Normalize: "no" (renounced) and missing values become null,
+ * "yes" stays as the marker "yes", and a real address passes through.
+ */
+function authority(value: unknown): string | null {
+  const raw = str(value);
+  if (!raw || raw.toLowerCase() === 'no') return null;
+  return raw;
+}
+
 function attrs(node: unknown): Json {
   if (node && typeof node === 'object') {
     const record = node as Json;
@@ -119,8 +130,8 @@ export async function fetchBrief(mint: string): Promise<BriefResult> {
         top10Pct: num(distribution.top_10),
       },
       security: {
-        mintAuthority: str(info.mint_authority),
-        freezeAuthority: str(info.freeze_authority),
+        mintAuthority: authority(info.mint_authority),
+        freezeAuthority: authority(info.freeze_authority),
         gtScore: num(info.gt_score),
       },
       closes,

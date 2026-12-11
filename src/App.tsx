@@ -205,8 +205,8 @@ export default function App() {
             <dl className="grid">
               <div><dt>Holders</dt><dd>{brief.holders.count?.toLocaleString('en-US') ?? '—'}</dd></div>
               <div><dt>Top 10 hold</dt><dd>{brief.holders.top10Pct !== null ? `${brief.holders.top10Pct.toFixed(1)}%` : '—'}</dd></div>
-              <div><dt>Mint authority</dt><dd>{brief.security.mintAuthority ? `Active (${shortAddress(brief.security.mintAuthority)})` : 'Renounced / none'}</dd></div>
-              <div><dt>Freeze authority</dt><dd>{brief.security.freezeAuthority ? `Active (${shortAddress(brief.security.freezeAuthority)})` : 'Renounced / none'}</dd></div>
+              <div><dt>Mint authority</dt><dd>{brief.security.mintAuthority ? (brief.security.mintAuthority === 'yes' ? 'Active' : `Active (${shortAddress(brief.security.mintAuthority)})`) : 'Renounced / none'}</dd></div>
+              <div><dt>Freeze authority</dt><dd>{brief.security.freezeAuthority ? (brief.security.freezeAuthority === 'yes' ? 'Active' : `Active (${shortAddress(brief.security.freezeAuthority)})`) : 'Renounced / none'}</dd></div>
               <div><dt>GT score</dt><dd>{brief.security.gtScore !== null ? `${brief.security.gtScore.toFixed(0)}/100` : '—'}</dd></div>
             </dl>
           </section>
