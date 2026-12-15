@@ -12,11 +12,18 @@ No wallet connect. No trading. No accounts. No database. One page, one flow.
 
 ## Demo
 
-- Live demo: _add deployed URL here_
-- Video (≤ 3 min): _add video URL here_
+- Live demo: https://solana-token-risk-brief-indraw98.vercel.app
+- Video (≤ 3 min): added with the Superteam Earn submission
 
-Screenshots: see `docs/screenshots/` (desktop + mobile; retake once live
-CoinGecko data is connected so the badge reads **Live CoinGecko data**).
+### Screenshots
+
+Desktop — BONK brief with live CoinGecko data (82/100, Lower risk):
+
+![Solana Token Risk Brief on desktop, BONK 82/100 Lower risk with Live CoinGecko data badge](docs/screenshots/desktop-brief.png)
+
+Mobile — the same live brief on a phone-sized screen:
+
+![Solana Token Risk Brief on mobile, BONK 82/100 Lower risk with Live CoinGecko data badge](docs/screenshots/mobile-brief.png)
 
 ## Setup
 
